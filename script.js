@@ -27,22 +27,62 @@ $$(".nav a").forEach((link) =>
 );
 
 // -------------------------------------------------------------
-// Brand: return to the top of the homepage
+// In-page links: scroll without leaving a hash in the address bar
 // -------------------------------------------------------------
-const brand = document.querySelector(".brand");
-if (brand) {
-  brand.addEventListener("click", (event) => {
-    const destination = new URL(brand.href, window.location.href);
-    const normalize = (path) =>
-      path.replace(/\/index\.html$/, "").replace(/\/$/, "") || "/";
-    if (normalize(destination.pathname) !== normalize(window.location.pathname)) {
+const inPageHashes = new Set(["#top", "#portfolio", "#contact"]);
+
+const normalizePath = (path) =>
+  path.replace(/\/index\.html$/, "").replace(/\/$/, "") || "/";
+
+const scrollToInPageTarget = (hash) => {
+  if (hash === "#top") {
+    window.scrollTo(0, 0);
+    return;
+  }
+  const section = document.getElementById(hash.slice(1));
+  if (section) {
+    section.scrollIntoView();
+  }
+};
+
+const clearHash = () => {
+  history.replaceState(
+    null,
+    "",
+    `${window.location.pathname}${window.location.search}`
+  );
+};
+
+$$("a[href]").forEach((link) => {
+  const destination = new URL(link.href, window.location.href);
+  if (!inPageHashes.has(destination.hash)) {
+    return;
+  }
+  link.addEventListener("click", (event) => {
+    if (normalizePath(destination.pathname) !== normalizePath(window.location.pathname)) {
       return;
     }
     event.preventDefault();
-    history.pushState(null, "", `${destination.pathname}${destination.search}#top`);
-    window.scrollTo(0, 0);
+    scrollToInPageTarget(destination.hash);
+    history.replaceState(
+      null,
+      "",
+      `${destination.pathname}${destination.search}`
+    );
   });
-}
+});
+
+const settleInPageHash = () => {
+  if (!inPageHashes.has(window.location.hash)) {
+    return;
+  }
+  scrollToInPageTarget(window.location.hash);
+  clearHash();
+};
+
+settleInPageHash();
+window.addEventListener("load", settleInPageHash);
+window.addEventListener("hashchange", settleInPageHash);
 
 // -------------------------------------------------------------
 // Animation: fade elements in on scroll
