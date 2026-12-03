@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automation Dashboard | Jairo Rosario</title>
+    <meta
+      name="description"
+      content="Live metrics and triggers for a set of internal automations."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-container">
+        <a class="brand" href="index.html#home">Jairo Rosario</a>
+        <nav class="nav" id="primary-nav">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#portfolio">Portfolio</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="section product">
+        <div class="container">
+          <a class="product-back" href="index.html#portfolio">Back to portfolio</a>
+          <h1>Automation Dashboard</h1>
+          <p class="product-lead">
+            Live metrics and triggers for a set of internal automations. See what
+            ran, what it started, and whether it finished, without opening each
+            script on its own.
+          </p>
+          <div class="product-panel" aria-hidden="true">Dashboard</div>
+          <div class="product-points">
+            <article class="product-point">
+              <h2>Live metrics</h2>
+              <p>A single view of recent runs, successes, and anything that stopped.</p>
+            </article>
+            <article class="product-point">
+              <h2>Triggers</h2>
+              <p>Start or pause a workflow from the same place you read its status.</p>
+            </article>
+            <article class="product-point">
+              <h2>Activity</h2>
+              <p>A short log of what each automation did, so the next decision is clear.</p>
+            </article>
+          </div>
+          <a class="btn primary" href="index.html#contact">Talk about this</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p>© <span id="year"></span> Jairo Rosario. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

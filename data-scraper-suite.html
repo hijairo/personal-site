@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Scraper Suite | Jairo Rosario</title>
+    <meta
+      name="description"
+      content="Automated data collection with logging and export pipelines."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-container">
+        <a class="brand" href="index.html#home">Jairo Rosario</a>
+        <nav class="nav" id="primary-nav">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#portfolio">Portfolio</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="section product">
+        <div class="container">
+          <a class="product-back" href="index.html#portfolio">Back to portfolio</a>
+          <h1>Data Scraper Suite</h1>
+          <p class="product-lead">
+            Automated data collection with logging and export pipelines. The same
+            fields are gathered on a schedule, each run is recorded, and the
+            result is ready for the next step.
+          </p>
+          <div class="product-panel" aria-hidden="true">Scraper</div>
+          <div class="product-points">
+            <article class="product-point">
+              <h2>Collection</h2>
+              <p>Pull the fields you need without running the job by hand.</p>
+            </article>
+            <article class="product-point">
+              <h2>Logging</h2>
+              <p>A record of each run, including what was collected and what failed.</p>
+            </article>
+            <article class="product-point">
+              <h2>Export</h2>
+              <p>Send the results onward so they can be used, not just stored.</p>
+            </article>
+          </div>
+          <a class="btn primary" href="index.html#contact">Talk about this</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p>© <span id="year"></span> Jairo Rosario. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
