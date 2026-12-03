@@ -27,6 +27,24 @@ $$(".nav a").forEach((link) =>
 );
 
 // -------------------------------------------------------------
+// Brand: return to the top of the homepage
+// -------------------------------------------------------------
+const brand = document.querySelector(".brand");
+if (brand) {
+  brand.addEventListener("click", (event) => {
+    const destination = new URL(brand.href, window.location.href);
+    const normalize = (path) =>
+      path.replace(/\/index\.html$/, "").replace(/\/$/, "") || "/";
+    if (normalize(destination.pathname) !== normalize(window.location.pathname)) {
+      return;
+    }
+    event.preventDefault();
+    history.pushState(null, "", `${destination.pathname}${destination.search}#top`);
+    window.scrollTo(0, 0);
+  });
+}
+
+// -------------------------------------------------------------
 // Animation: fade elements in on scroll
 // -------------------------------------------------------------
 const observer = new IntersectionObserver(
